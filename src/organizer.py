@@ -13,7 +13,8 @@ def generate_filename(data):
         filename = f"{data['date']} - {data['vendor']} - {data['description']} - {data['purchase_order_number']} - {data['part_number']}.pdf"
     else:
         filename = f"{data['date']} - {data['vendor']} - {data['description']} - {data['part_number']}.pdf"
-        return filename
+
+    return filename
 
 if __name__ == "__main__":
     from extractor import extract_data
