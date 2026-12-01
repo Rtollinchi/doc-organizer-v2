@@ -13,13 +13,13 @@ client = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
 
 PROMPT = """You are a document analysis assistant. You are looking at a scanned business document. Extract the following fields:
 
-Date
-Vendor
-Description of items purchased
-Part number(if available)
-Purchase Order number (if available)
-Who ordered it (if available)
-Document type (if available) For doc_type return exactly one of: packing_slip, purchase_order, receipt, invoice, other
+date: the document date.
+vendor: the company that sold or shipped the items.
+description: a SHORT human-readable label, 2-5 words max (e.g. "Zubaz Pants", NOT a full item listing with quantities, sizes and colors). If there are multiple items, pick the primary one or summarize them in 2-5 words.
+part_number: ONE manufacturer or vendor part number - a numeric or alphanumeric code printed on the document (e.g. "11637"). NOT a product name. NOT a SKU invented from the product name. Never return more than one part number. If the document has no real part number, return null.
+purchase_order_number: the Purchase Order number, if available.
+who_ordered_it: who ordered the items, if available.
+doc_type: must be exactly one of these five values: purchase_order, packing_slip, credit_card_receipt, bill_of_lading_in, bill_of_lading_out
 
 Return only a JSON object with these exact keys:
 date:
