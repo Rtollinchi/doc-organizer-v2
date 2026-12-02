@@ -20,4 +20,4 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          pytest tests/test_extractor.py -v
+          python3 -m pytest tests/ -v
